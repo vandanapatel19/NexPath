@@ -1,0 +1,11 @@
+{
+  "name": "ai-career-coach-mern",
+  "version": "1.0.0",
+  "description": "AI Career Coach - MERN Full-Stack Application",
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend run dev",
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend install"
+  }
+}
