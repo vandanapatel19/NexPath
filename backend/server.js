@@ -36,6 +36,13 @@ app.use("/api/interview", interviewRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/cover-letter", coverLetterRoutes);
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "NexPath Backend API is running successfully!"
+  });
+});
+
 // Error Handling
 app.use(notFound);
 app.use(errorHandler);
