@@ -18,22 +18,25 @@ connectDB();
 
 const app = express();
 
-// Middlewares
-app.use(cors({
-  origin: [
-    "https://nex-path-mocha.vercel.app",
-    "http://localhost:5173"
-  ],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+// CORS Configuration
+const corsOptions = {
+    origin: "https://nex-path-zeta.vercel.app",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
+};
 
+// Middlewares
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Health Check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", message: "NexPath API is active" });
+    res.json({
+        status: "ok",
+        message: "NexPath API is active"
+    });
 });
 
 // API Routes
@@ -45,10 +48,10 @@ app.use("/api/resume", resumeRoutes);
 app.use("/api/cover-letter", coverLetterRoutes);
 
 app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "NexPath Backend API is running successfully!"
-  });
+    res.status(200).json({
+        success: true,
+        message: "NexPath Backend API is running successfully!"
+    });
 });
 
 // Error Handling
@@ -58,5 +61,7 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`NexPath Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+    console.log(
+        `NexPath Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`
+    );
 });
